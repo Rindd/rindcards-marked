@@ -157,7 +157,7 @@ function renderMovers(p){
   document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));
   document.getElementById('mtitle').textContent=p==='month30'?`Månedens movers – ${MOVERS.month}`:'Ugens movers';
   const d=MOVERS[p];const hist=(d.risers[0]||{}).basis==='historik';
-  document.getElementById('mnote').textContent=(hist?'Sammenlignet med prisen for '+(p==='month30'?'30':'7')+' dage siden':'Trend-pris sammenlignet med '+(p==='month30'?'30':'7')+'-dages gennemsnit')+' · kun kort over 3 €';
+  document.getElementById('mnote').textContent=(hist?'Sammenlignet med prisen for '+(p==='month30'?'30':'7')+' dage siden':(p==='month30'?'7-dages gennemsnit sammenlignet med 30-dages gennemsnit':'Trend-pris sammenlignet med 7-dages gennemsnit'))+' · kort over 5 € med stabil handel';
   r.innerHTML=d.risers.map(row).join('')||'<div class="empty">Ingen data</div>';
   f.innerHTML=d.fallers.map(row).join('')||'<div class="empty">Ingen data</div>';
 }
