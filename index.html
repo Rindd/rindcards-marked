@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Markedet – Pokémon-kortpriser og månedens movers | RIND CARDS</title>
+<meta name="description" content="Følg markedet for Pokémon-kort: søg i kort, se priser og grafer og månedens største stigere og faldere. Priser fra Cardmarket via TCGdex. Fra RIND CARDS.">
+<meta property="og:title" content="Markedet – Pokémon-kortpriser | RIND CARDS">
+<meta property="og:description" content="Søg i Pokémon-kort, se prisgrafer og månedens movers.">
+<link rel="icon" href="https://cdn.sumup.store/shops/57249810/settings/th640/4c0a71de-87d0-4782-9800-a4324eeecbcb.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/oswald@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/600.css">
+<style>
+:root{--bg:#0b0b0d;--card:#15151a;--line:#26262d;--txt:#f2f2f4;--mut:#9a9aa6;--acc:#ff6b1a;--up:#2ecc71;--down:#ff4d4f}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--txt);font-family:Inter,system-ui,sans-serif}
+a{color:inherit}
+h1,h2,h3{font-family:Oswald,Impact,sans-serif;font-weight:500;letter-spacing:.2px;margin:0}
+.top{background:var(--acc);color:#111;text-align:center;font-size:13px;padding:7px 10px;font-weight:600}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(11,11,13,.92);backdrop-filter:blur(8px);z-index:5}
+header .logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+header img{height:46px}
+header .logo b{font-family:Oswald;font-size:20px;font-weight:500}
+header nav a{margin-left:16px;text-decoration:none;color:var(--mut);font-size:14px}
+header nav a:hover{color:var(--txt)}
+.hero{padding:40px 20px 24px;max-width:1100px;margin:0 auto;position:relative}
+.hero:before{content:"";position:absolute;right:-60px;top:-40px;width:420px;height:420px;background:radial-gradient(circle,rgba(255,107,26,.28),transparent 65%);pointer-events:none}
+.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.05}
+.hero p{color:var(--mut);max-width:620px;font-size:16px;line-height:1.5}
+.search{display:flex;gap:8px;max-width:620px;margin-top:18px}
+.search input{flex:1;background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:14px 16px;font-size:16px;outline:none}
+.search input:focus{border-color:var(--acc)}
+.btn{background:var(--acc);color:#111;border:0;border-radius:12px;padding:0 18px;font-weight:600;font-size:15px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+main{max-width:1100px;margin:0 auto;padding:0 20px 60px}
+section{margin-top:34px}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.sec-head h2{font-size:30px}
+.muted{color:var(--mut);font-size:13px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{background:var(--card);border:1px solid var(--line);color:var(--mut);border-radius:999px;padding:7px 14px;cursor:pointer;font-size:13px}
+.tabs button.on{background:var(--acc);border-color:var(--acc);color:#111;font-weight:600}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.cols{grid-template-columns:1fr}header nav{display:none}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.box h3{font-size:20px;margin-bottom:8px}
+.row{display:flex;align-items:center;gap:12px;padding:8px;border-radius:10px;cursor:pointer}
+.row:hover{background:#1d1d23}
+.row img{width:44px;height:61px;object-fit:cover;border-radius:4px;background:#222}
+.row .n{flex:1;min-width:0}.row .n b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}
+.row .n span{font-size:12px;color:var(--mut)}
+.row .p{text-align:right;font-size:14px;font-weight:600;white-space:nowrap}
+.pct{font-size:13px;font-weight:600}.pct.up{color:var(--up)}.pct.down{color:var(--down)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;cursor:pointer;transition:transform .15s,border-color .15s}
+.tile:hover{transform:translateY(-3px);border-color:#3a3a44}
+.tile img{width:100%;aspect-ratio:.716;object-fit:cover;border-radius:8px;background:#222}
+.tile b{display:block;font-size:14px;margin-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile span{font-size:12px;color:var(--mut);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile .p{margin-top:6px;font-weight:600;font-size:14px}
+.cta{margin-top:40px;background:linear-gradient(120deg,#1c120b,#15151a 60%);border:1px solid #3a2416;border-radius:18px;padding:24px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.cta h3{font-size:26px}.cta p{margin:6px 0 0;color:var(--mut)}
+.cta .btn{padding:14px 20px}
+footer{border-top:1px solid var(--line);padding:22px 20px;color:var(--mut);font-size:12px;text-align:center;line-height:1.6}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
+.modal.on{display:flex}
+.mbox{background:var(--card);border:1px solid var(--line);border-radius:18px;max-width:860px;width:100%;max-height:92vh;overflow:auto;padding:20px;display:grid;grid-template-columns:260px 1fr;gap:20px;position:relative}
+@media(max-width:700px){.mbox{grid-template-columns:1fr}.mbox>img{max-width:220px;margin:0 auto}}
+.mbox>img{width:100%;border-radius:12px}
+.x{position:absolute;right:12px;top:10px;background:none;border:0;color:var(--mut);font-size:26px;cursor:pointer}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:12px 0}
+.stat{background:#101014;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.stat small{color:var(--mut);font-size:11px;display:block}.stat b{font-size:16px}
+svg.chart{width:100%;height:190px;display:block;background:#101014;border:1px solid var(--line);border-radius:12px}
+.note{font-size:12px;color:var(--mut);margin-top:8px;line-height:1.5}
+.empty{color:var(--mut);padding:20px;text-align:center}
+.soon{opacity:.75}
+</style>
+</head>
+<body>
+<div class="top">📈 Priser opdateres dagligt · Data fra Cardmarket via TCGdex · <a href="https://rindcards.dk">Shop kort hos RIND CARDS →</a></div>
+<header>
+  <a class="logo" href="https://rindcards.dk"><img src="https://cdn.sumup.store/shops/57249810/settings/th640/4c0a71de-87d0-4782-9800-a4324eeecbcb.png" alt="RIND CARDS"><b>Markedet</b></a>
+  <nav><a href="#movers">Movers</a><a href="#top">Dyreste kort</a><a href="#soeg">Søg</a><a href="https://rindcards.dk">Shop</a></nav>
+</header>
+
+<div class="hero">
+  <h1>Følg markedet for<br>Pokémon-kort 📈</h1>
+  <p>Søg efter et kort eller en Pokémon, se prisen og udviklingen – og hvilke kort der er steget og faldet mest den seneste måned.</p>
+  <form class="search" id="soeg" onsubmit="event.preventDefault();doSearch()">
+    <input id="q" placeholder="Søg fx Charizard, Pikachu, Umbreon …" autocomplete="off">
+    <button class="btn">Søg</button>
+  </form>
+  <div class="muted" id="upd" style="margin-top:10px"></div>
+</div>
+
+<main>
+  <section id="results" style="display:none">
+    <div class="sec-head"><h2 id="rtitle">Søgeresultater</h2><span class="muted" id="rnote"></span></div>
+    <div class="grid" id="rgrid"></div>
+  </section>
+
+  <section id="movers">
+    <div class="sec-head">
+      <div><h2 id="mtitle">Månedens movers</h2><div class="muted" id="mnote"></div></div>
+      <div class="tabs"><button class="on" data-p="month30">30 dage</button><button data-p="week7">7 dage</button></div>
+    </div>
+    <div class="cols">
+      <div class="box"><h3>🚀 Største stigere</h3><div id="risers"></div></div>
+      <div class="box"><h3>📉 Største faldere</h3><div id="fallers"></div></div>
+    </div>
+  </section>
+
+  <section id="top">
+    <div class="sec-head"><h2>Dyreste kort lige nu</h2><span class="muted">Fra de sæt vi følger dagligt</span></div>
+    <div class="grid" id="topgrid"></div>
+  </section>
+
+  <section class="soon">
+    <div class="sec-head"><h2>Basketball & fodbold</h2><span class="muted">Kommer snart</span></div>
+    <div class="box">Vi arbejder på at tilføje priser på basketball- og fodboldkort. Indtil da kan du se vores udvalg i shoppen.</div>
+  </section>
+
+  <div class="cta">
+    <div><h3>Har du kort, du vil sælge? 💰</h3><p>RIND CARDS køber enkeltkort og hele samlinger – Pokémon, basketball og fodbold.</p></div>
+    <a class="btn" href="https://rindcards.dk">Få et uforpligtende bud →</a>
+  </div>
+</main>
+
+<footer>
+  Priser er vejledende og hentet fra Cardmarket via <a href="https://tcgdex.dev">TCGdex</a> (EUR, omregnet til ca. DKK). De er ikke et købs- eller salgstilbud fra RIND CARDS.<br>
+  Denne side er ikke produceret, godkendt eller tilknyttet Nintendo, The Pokémon Company, Cardmarket eller TCGdex. · © RIND CARDS · <a href="https://rindcards.dk">rindcards.dk</a>
+</footer>
+
+<div class="modal" id="modal" onclick="if(event.target===this)closeM()">
+  <div class="mbox" id="mbox"></div>
+</div>
+
+<script>
+const API='https://api.tcgdex.net/v2/en';
+let LATEST={cards:[],eurDkk:7.46},MOVERS=null,HIST={};
+const eur=v=>v==null?'–':v.toLocaleString('da-DK',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+const dkk=v=>v==null?'':'≈ '+Math.round(v*(LATEST.eurDkk||7.46)).toLocaleString('da-DK')+' kr';
+const img=(u,q='low')=>u?`${u}/${q}.webp`:'';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+async function load(){
+  try{LATEST=await fetch('data/latest.json',{cache:'no-cache'}).then(r=>r.json())}catch(e){}
+  try{MOVERS=await fetch('data/movers.json',{cache:'no-cache'}).then(r=>r.json())}catch(e){}
+  if(LATEST.updated)document.getElementById('upd').textContent=`Senest opdateret ${new Date(LATEST.updated).toLocaleDateString('da-DK',{day:'numeric',month:'long',year:'numeric'})} · ${LATEST.cards.length.toLocaleString('da-DK')} kort fulgt`;
+  renderMovers('month30');renderTop();
+}
+function row(c){const cls=c.pct>=0?'up':'down';return `<div class="row" onclick="openCard('${esc(c.id)}')"><img loading="lazy" src="${img(c.img)}" alt=""><div class="n"><b>${esc(c.name)}</b><span>${esc(c.setName)} #${esc(c.no)}</span></div><div class="p">${eur(c.trend)}<br><span class="pct ${cls}">${c.pct>=0?'▲':'▼'} ${Math.abs(c.pct).toLocaleString('da-DK',{maximumFractionDigits:1})} %</span></div></div>`}
+function renderMovers(p){
+  const r=document.getElementById('risers'),f=document.getElementById('fallers');
+  if(!MOVERS){r.innerHTML=f.innerHTML='<div class="empty">Data kommer efter første opdatering.</div>';return}
+  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));
+  document.getElementById('mtitle').textContent=p==='month30'?`Månedens movers – ${MOVERS.month}`:'Ugens movers';
+  const d=MOVERS[p];const hist=(d.risers[0]||{}).basis==='historik';
+  document.getElementById('mnote').textContent=(hist?'Sammenlignet med prisen for '+(p==='month30'?'30':'7')+' dage siden':'Trend-pris sammenlignet med '+(p==='month30'?'30':'7')+'-dages gennemsnit')+' · kun kort over 3 €';
+  r.innerHTML=d.risers.map(row).join('')||'<div class="empty">Ingen data</div>';
+  f.innerHTML=d.fallers.map(row).join('')||'<div class="empty">Ingen data</div>';
+}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>renderMovers(b.dataset.p));
+function tile(c){return `<div class="tile" onclick="openCard('${esc(c.id)}')"><img loading="lazy" src="${img(c.img)}" alt="${esc(c.name)}"><b>${esc(c.name)}</b><span>${esc(c.setName||'')}${c.no?' #'+esc(c.no):''}</span><div class="p">${c.trend!=null?eur(c.trend)+' <span class="muted">'+dkk(c.trend)+'</span>':'<span class="muted">Se pris →</span>'}</div></div>`}
+function renderTop(){document.getElementById('topgrid').innerHTML=(LATEST.cards||[]).slice(0,12).map(tile).join('')||'<div class="empty">Data kommer efter første opdatering.</div>'}
+
+async function doSearch(){
+  const q=document.getElementById('q').value.trim();if(q.length<2)return;
+  const sec=document.getElementById('results');sec.style.display='';sec.scrollIntoView({behavior:'smooth'});
+  document.getElementById('rtitle').textContent=`Søgeresultater for "${q}"`;
+  const g=document.getElementById('rgrid');g.innerHTML='<div class="empty">Søger …</div>';
+  const ql=q.toLowerCase();const local=(LATEST.cards||[]).filter(c=>(c.name+' '+c.setName).toLowerCase().includes(ql));
+  let remote=[];
+  try{remote=await fetch(`${API}/cards?name=${encodeURIComponent(q)}&pagination:itemsPerPage=60`).then(r=>r.json())}catch(e){}
+  const ids=new Set(local.map(c=>c.id));
+  const extra=(remote||[]).filter(c=>c.image&&!ids.has(c.id)).slice(0,36).map(c=>({id:c.id,name:c.name,no:c.localId,img:c.image,setName:'',trend:null}));
+  const all=[...local,...extra];
+  document.getElementById('rnote').textContent=`${all.length} kort`+(extra.length?' · priser på flere kort hentes når du klikker':'');
+  g.innerHTML=all.map(tile).join('')||'<div class="empty">Ingen kort fundet – prøv på engelsk, fx "Charizard".</div>';
+}
+
+async function getHist(setId){if(HIST[setId]!==undefined)return HIST[setId];try{HIST[setId]=await fetch(`data/history/${setId}.json`).then(r=>r.ok?r.json():{})}catch(e){HIST[setId]={}}return HIST[setId]}
+function chart(points){
+  if(points.length<2)return '<div class="note">Ikke nok data til en graf endnu.</div>';
+  const W=600,H=190,P=30;const ys=points.map(p=>p[1]);const mn=Math.min(...ys),mx=Math.max(...ys);const rng=(mx-mn)||mx||1;
+  const x=i=>P+i*(W-2*P)/(points.length-1),y=v=>H-P-((v-mn)/rng)*(H-2*P);
+  const d=points.map((p,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(p[1]).toFixed(1)).join(' ');
+  const up=ys[ys.length-1]>=ys[0];const col=up?'#2ecc71':'#ff4d4f';
+  const area=d+` L${x(points.length-1)} ${H-P} L${x(0)} ${H-P} Z`;
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><defs><linearGradient id="gr" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".35"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs><path d="${area}" fill="url(#gr)"/><path d="${d}" fill="none" stroke="${col}" stroke-width="2.5" vector-effect="non-scaling-stroke"/><text x="${P}" y="16" fill="#9a9aa6" font-size="12">${eur(mx)}</text><text x="${P}" y="${H-8}" fill="#9a9aa6" font-size="12">${esc(points[0][0])}</text><text x="${W-P}" y="${H-8}" fill="#9a9aa6" font-size="12" text-anchor="end">${esc(points[points.length-1][0])}</text></svg>`;
+}
+async function openCard(id){
+  const m=document.getElementById('modal'),b=document.getElementById('mbox');m.classList.add('on');b.innerHTML='<div class="empty">Henter …</div>';
+  let c=null;try{c=await fetch(`${API}/cards/${encodeURIComponent(id)}`).then(r=>r.json())}catch(e){}
+  if(!c){b.innerHTML='<button class="x" onclick="closeM()">×</button><div class="empty">Kunne ikke hente kortet.</div>';return}
+  const cm=c.pricing?.cardmarket||{};const f=k=>cm[k]??cm[k+'-holo']??null;
+  const h=(await getHist(c.set?.id))[c.id]||[];
+  let pts=h.slice();let basis='Daglig trend-pris (egen historik)';
+  if(pts.length<5){pts=[['30 dage',f('avg30')],['7 dage',f('avg7')],['1 dag',f('avg1')],['I dag',f('trend')]].filter(p=>p[1]!=null);basis='Gennemsnit over 30 / 7 / 1 dag og trend i dag – historikken vokser dag for dag'}
+  const t=f('trend'),a30=f('avg30');const pct=(t&&a30)?((t-a30)/a30*100):null;
+  b.innerHTML=`<button class="x" onclick="closeM()">×</button><img src="${img(c.image,'high')}" alt="${esc(c.name)}">
+  <div><h2 style="font-size:32px">${esc(c.name)}</h2><div class="muted">${esc(c.set?.name)} · #${esc(c.localId)} · ${esc(c.rarity||'')}</div>
+  <div class="stats"><div class="stat"><small>Trend-pris</small><b>${eur(t)}</b> <span class="muted">${dkk(t)}</span></div>
+  <div class="stat"><small>Ændring vs. 30-dages gns.</small><b class="pct ${pct>=0?'up':'down'}">${pct==null?'–':(pct>=0?'▲ ':'▼ ')+Math.abs(pct).toFixed(1)+' %'}</b></div>
+  <div class="stat"><small>Gns. 7 dage</small><b>${eur(f('avg7'))}</b></div><div class="stat"><small>Laveste udbud</small><b>${eur(f('low'))}</b></div></div>
+  ${chart(pts)}<div class="note">${basis}. Kilde: Cardmarket via TCGdex${cm.updated?', opdateret '+new Date(cm.updated).toLocaleDateString('da-DK'):''}.</div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><a class="btn" style="padding:11px 14px" href="https://rindcards.dk">Se kort i shoppen →</a><a class="btn" style="padding:11px 14px;background:#26262d;color:#fff" href="https://www.cardmarket.com/en/Pokemon/Products/Search?searchString=${encodeURIComponent(c.name)}" target="_blank" rel="noopener">Søg på Cardmarket</a></div></div>`;
+}
+function closeM(){document.getElementById('modal').classList.remove('on')}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
+load();
+</script>
+</body>
+</html>
