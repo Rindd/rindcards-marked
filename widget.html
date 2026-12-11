@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Markeds-widget | RIND CARDS</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/oswald@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/600.css">
+<style>
+:root{--bg:#0b0b0d;--card:#141419;--line:#25252c;--txt:#f2f2f4;--mut:#9a9aa6;--acc:#ff6b1a;--up:#2ecc71;--down:#ff4d4f}
+*{box-sizing:border-box}
+html,body{margin:0;background:transparent;color:var(--txt);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.w{background:linear-gradient(160deg,#17171d 0%,#0f0f13 60%);border:1px solid var(--line);border-radius:18px;padding:14px 14px 12px;position:relative;overflow:hidden}
+.w:before{content:"";position:absolute;right:-90px;top:-110px;width:280px;height:280px;background:radial-gradient(circle,rgba(255,107,26,.22),transparent 65%);pointer-events:none}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;position:relative}
+.ttl{display:flex;align-items:center;gap:8px;font-family:Oswald,Impact,sans-serif;font-size:17px;letter-spacing:.3px;text-transform:uppercase}
+.live{display:inline-flex;align-items:center;gap:5px;font-family:Inter;font-size:10px;font-weight:600;letter-spacing:.6px;color:var(--up);background:rgba(46,204,113,.12);border-radius:999px;padding:3px 8px}
+.live i{width:6px;height:6px;border-radius:50%;background:var(--up);animation:p 1.6s infinite}
+@keyframes p{0%{box-shadow:0 0 0 0 rgba(46,204,113,.6)}70%{box-shadow:0 0 0 6px rgba(46,204,113,0)}100%{box-shadow:0 0 0 0 rgba(46,204,113,0)}}
+.tabs{display:flex;background:#0b0b0f;border:1px solid var(--line);border-radius:999px;padding:3px}
+.tabs button{all:unset;cursor:pointer;font-size:12px;font-weight:600;color:var(--mut);padding:5px 11px;border-radius:999px;transition:.15s}
+.tabs button.on{background:var(--acc);color:#111}
+.head{display:flex;align-items:center;gap:12px;margin-top:12px;position:relative;min-height:62px}
+.head img{width:44px;height:61px;object-fit:cover;border-radius:4px;box-shadow:0 4px 14px rgba(0,0,0,.5);background:#222}
+.head .n{flex:1;min-width:0}
+.head b{display:block;font-family:Oswald,Impact,sans-serif;font-weight:500;font-size:21px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.head span{display:block;color:var(--mut);font-size:12px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.head .pr{text-align:right;white-space:nowrap}
+.head .pr b{font-family:Inter;font-weight:600;font-size:17px}
+.pct{font-weight:600;font-size:12px;display:inline-block;padding:2px 7px;border-radius:999px;margin-top:3px}
+.pct.up{color:var(--up);background:rgba(46,204,113,.12)}.pct.down{color:var(--down);background:rgba(255,77,79,.12)}
+.chart{position:relative;margin-top:10px;height:170px;touch-action:pan-y;cursor:crosshair;user-select:none}
+.chart svg{display:block;width:100%;height:100%;overflow:visible}
+.tip{position:absolute;top:0;pointer-events:none;background:#fff;color:#111;border-radius:8px;padding:5px 8px;font-size:11.5px;line-height:1.3;white-space:nowrap;transform:translate(-50%,-110%);box-shadow:0 6px 18px rgba(0,0,0,.4);opacity:0;transition:opacity .12s}
+.tip b{font-size:13px}.tip small{color:#666;display:block}
+.hint{position:absolute;left:2px;top:2px;font-size:10.5px;color:var(--mut);pointer-events:none;transition:opacity .2s}
+.list{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}
+.it{cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 4px 5px;text-align:center;transition:.15s;min-width:0}
+.it:hover{border-color:#3a3a44}
+.it.on{border-color:var(--acc);background:rgba(255,107,26,.09)}
+.it img{width:30px;height:42px;object-fit:cover;border-radius:3px;display:block;margin:0 auto 4px;background:#222}
+.it div{font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#d8d8de}
+.it .pct{font-size:10.5px;padding:1px 5px;margin-top:2px}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;font-size:10.5px;color:var(--mut)}
+.foot a.cta{background:var(--acc);color:#111;font-weight:600;font-size:12px;padding:7px 12px;border-radius:999px;white-space:nowrap}
+.foot a.cta:hover{filter:brightness(1.08)}
+.empty{color:var(--mut);font-size:13px;padding:40px 0;text-align:center}
+.ttl,.tabs button,.pct{white-space:nowrap}.tabs em{font-style:normal}
+@media (max-width:420px){.ttl{font-size:14px;gap:6px}.live{padding:2px 6px;font-size:9px}.tabs button{padding:5px 8px;font-size:11px}.tabs em{display:none}.head b{font-size:18px}.head .pr b{font-size:15px}.it .pct{font-size:9.5px;padding:1px 3px}.it div{display:none}}
+</style>
+</head>
+<body>
+<div class="w" id="w">
+  <div class="top">
+    <div class="ttl">Pokémon-markedet <span class="live"><i></i>LIVE</span></div>
+    <div class="tabs"><button data-k="risers" class="on">Stiger<em> 📈</em></button><button data-k="fallers">Falder<em> 📉</em></button></div>
+  </div>
+  <a class="head" id="head" target="_top"></a>
+  <div class="chart" id="chart"><div class="hint" id="hint">Træk over grafen 👆</div><div class="tip" id="tip"></div></div>
+  <div class="list" id="list"></div>
+  <div class="foot"><span id="src">Cardmarket-priser via TCGdex</span><a class="cta" href="https://marked.rindcards.dk" target="_top">Åbn markedet →</a></div>
+</div>
+<script>
+const API='https://api.tcgdex.net/v2/en',SITE='https://marked.rindcards.dk';
+const EURDKK=7.46;let M=null,tab='risers',sel=0,auto=null,touched=false;const CACHE={},HIST={};
+const eur=v=>v==null?'–':v.toLocaleString('da-DK',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+const kr=v=>v==null?'':'≈ '+Math.round(v*EURDKK).toLocaleString('da-DK')+' kr';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pctTxt=p=>(p>=0?'▲ ':'▼ ')+Math.abs(p).toLocaleString('da-DK',{maximumFractionDigits:0})+' %';
+const dfmt=d=>new Date(d+'T12:00:00').toLocaleDateString('da-DK',{day:'numeric',month:'short'});
+const addDays=(d,n)=>{const x=new Date(d+'T12:00:00');x.setDate(x.getDate()+n);return x.toISOString().slice(0,10)};
+function postH(){try{parent.postMessage({rcWidgetHeight:document.documentElement.scrollHeight},'*')}catch(e){}}
+new ResizeObserver(postH).observe(document.body);
+
+async function init(){
+  try{M=await fetch(SITE+'/data/movers.json',{cache:'no-cache'}).then(r=>r.json())}catch(e){}
+  if(!M||!M.month30){document.getElementById('chart').innerHTML='<div class="empty">Markedsdata kunne ikke hentes lige nu.</div>';return}
+  if(M.updated)document.getElementById('src').textContent='Cardmarket via TCGdex · '+new Date(M.updated+'T12:00:00').toLocaleDateString('da-DK',{day:'numeric',month:'short'});
+  document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{touched=true;stopAuto();tab=b.dataset.k;sel=0;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));render()});
+  render();startAuto();
+}
+const items=()=>(M.month30[tab]||[]).filter(c=>c.img).slice(0,5);
+function render(){
+  const L=items();
+  document.getElementById('list').innerHTML=L.map((c,i)=>`<div class="it${i===sel?' on':''}" data-i="${i}"><img src="${c.img}/low.webp" alt="${esc(c.name)}" loading="lazy"><div>${esc(c.name)}</div><span class="pct ${c.pct>=0?'up':'down'}">${pctTxt(c.pct)}</span></div>`).join('');
+  document.querySelectorAll('.it').forEach(el=>el.onclick=()=>{touched=true;stopAuto();sel=+el.dataset.i;render()});
+  const c=L[sel];if(!c)return;
+  const h=document.getElementById('head');h.href=SITE+'/#kort='+encodeURIComponent(c.id);
+  h.innerHTML=`<img src="${c.img}/low.webp" alt=""><div class="n"><b>${esc(c.name)}</b><span>${esc(c.setName)} · #${esc(c.no)}</span></div><div class="pr"><b>${eur(c.trend)}</b><br><span class="pct ${c.pct>=0?'up':'down'}">${pctTxt(c.pct)}</span></div>`;
+  loadSeries(c).then(pts=>{if(items()[sel]===c)draw(pts,c)});
+}
+async function loadSeries(c){
+  if(CACHE[c.id])return CACHE[c.id];
+  const setId=c.id.slice(0,c.id.lastIndexOf('-'));
+  if(HIST[setId]===undefined){try{HIST[setId]=await fetch(SITE+'/data/history/'+setId+'.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{})}catch(e){HIST[setId]={}}}
+  const hist=(HIST[setId][c.id]||[]).map(([d,v])=>({d,v,l:'Dagspris (trend)'}));
+  let cm={};try{const j=await fetch(API+'/cards/'+encodeURIComponent(c.id)).then(r=>r.json());cm=j.pricing?.cardmarket||{}}catch(e){}
+  const f=k=>cm[k]??cm[k+'-holo']??null;
+  const today=(M.updated||new Date().toISOString().slice(0,10));
+  const first=hist.length?hist[0].d:addDays(today,1);
+  const anchors=[[-30,'avg30','Gennemsnit 30 dage'],[-7,'avg7','Gennemsnit 7 dage']]
+    .map(([n,k,l])=>({d:addDays(today,n),v:f(k),l})).filter(p=>p.v!=null&&p.d<first);
+  let pts=[...anchors,...hist];
+  if(!hist.length&&c.trend!=null)pts.push({d:today,v:c.trend,l:'Trend i dag'});
+  return CACHE[c.id]=pts;
+}
+let G=null;
+function draw(pts,c){
+  const box=document.getElementById('chart');box.querySelector('svg')?.remove();
+  if(pts.length<2){G=null;return}
+  const W=box.clientWidth,H=box.clientHeight,pl=4,pr=4,pt=22,pb=20;
+  const t=pts.map(p=>new Date(p.d+'T12:00:00').getTime()),t0=t[0],t1=t[t.length-1];
+  const ys=pts.map(p=>p.v),mn=Math.min(...ys),mx=Math.max(...ys),pad=(mx-mn)*.12||mx*.1||1;
+  const lo=Math.max(0,mn-pad),hi=mx+pad;
+  const X=i=>pl+(t[i]-t0)/(t1-t0||1)*(W-pl-pr),Y=v=>pt+(1-(v-lo)/(hi-lo))*(H-pt-pb);
+  const P=pts.map((p,i)=>[X(i),Y(p.v)]);
+  // monoton kubisk kurve
+  const n=P.length,dx=[],m=[],s=[];for(let i=0;i<n-1;i++){dx[i]=P[i+1][0]-P[i][0];s[i]=(P[i+1][1]-P[i][1])/(dx[i]||1)}
+  m[0]=s[0];m[n-1]=s[n-2];for(let i=1;i<n-1;i++)m[i]=s[i-1]*s[i]<=0?0:(s[i-1]+s[i])/2;
+  let d=`M${P[0][0].toFixed(1)},${P[0][1].toFixed(1)}`;
+  for(let i=0;i<n-1;i++){const h=dx[i]/3;d+=` C${(P[i][0]+h).toFixed(1)},${(P[i][1]+m[i]*h).toFixed(1)} ${(P[i+1][0]-h).toFixed(1)},${(P[i+1][1]-m[i+1]*h).toFixed(1)} ${P[i+1][0].toFixed(1)},${P[i+1][1].toFixed(1)}`}
+  const up=ys[ys.length-1]>=ys[0],col=up?'#2ecc71':'#ff4d4f';
+  const grid=[0,.5,1].map(f=>{const v=lo+(hi-lo)*(1-f),y=pt+f*(H-pt-pb);return `<line x1="0" x2="${W}" y1="${y}" y2="${y}" stroke="#24242b" stroke-dasharray="3 4"/><text x="${W-2}" y="${y-4}" fill="#6f6f7a" font-size="10" text-anchor="end">${Math.round(v).toLocaleString('da-DK')} €</text>`}).join('');
+  const svg=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".32"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>${grid}
+  <path d="${d} L${P[n-1][0]},${H-pb} L${P[0][0]},${H-pb} Z" fill="url(#g)"/><path id="ln" d="${d}" fill="none" stroke="${col}" stroke-width="2.5" stroke-linecap="round"/>
+  ${P.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="2.5" fill="${col}"/>`).join('')}
+  <text x="2" y="${H-4}" fill="#6f6f7a" font-size="10">${dfmt(pts[0].d)}</text><text x="${W-2}" y="${H-4}" fill="#6f6f7a" font-size="10" text-anchor="end">${dfmt(pts[n-1].d)}</text>
+  <g id="cur" style="opacity:0"><line id="cl" y1="${pt-6}" y2="${H-pb}" stroke="#fff" stroke-opacity=".35"/><circle id="cd" r="5.5" fill="${col}" stroke="#fff" stroke-width="2"/></g></svg>`;
+  box.insertAdjacentHTML('afterbegin',svg);
+  const ln=box.querySelector('#ln'),len=ln.getTotalLength();ln.style.strokeDasharray=len;ln.style.strokeDashoffset=len;ln.getBoundingClientRect();ln.style.transition='stroke-dashoffset .9s ease';ln.style.strokeDashoffset=0;
+  G={P,pts,W,H};
+}
+function hover(clientX){
+  if(!G)return;const box=document.getElementById('chart'),r=box.getBoundingClientRect(),x=clientX-r.left;
+  let i=0,b=1e9;G.P.forEach((p,j)=>{const dd=Math.abs(p[0]-x);if(dd<b){b=dd;i=j}});
+  const [px,py]=G.P[i],p=G.pts[i];
+  const cur=box.querySelector('#cur');cur.style.opacity=1;box.querySelector('#cl').setAttribute('x1',px);box.querySelector('#cl').setAttribute('x2',px);box.querySelector('#cd').setAttribute('cx',px);box.querySelector('#cd').setAttribute('cy',py);
+  const tip=document.getElementById('tip');tip.innerHTML=`<b>${eur(p.v)}</b> <span style="color:#666">${kr(p.v)}</span><small>${p.l} · ${dfmt(p.d)}</small>`;
+  tip.style.opacity=1;const tw=tip.offsetWidth;tip.style.left=Math.min(Math.max(px,tw/2),G.W-tw/2)+'px';tip.style.top=Math.max(py,tip.offsetHeight+4)+'px';
+  document.getElementById('hint').style.opacity=0;
+}
+function leave(){const b=document.getElementById('chart');const c=b.querySelector('#cur');if(c)c.style.opacity=0;document.getElementById('tip').style.opacity=0}
+const ch=document.getElementById('chart');
+ch.addEventListener('pointermove',e=>{touched=true;stopAuto();hover(e.clientX)});
+ch.addEventListener('pointerdown',e=>{touched=true;stopAuto();hover(e.clientX)});
+ch.addEventListener('pointerleave',leave);
+function startAuto(){stopAuto();auto=setInterval(()=>{if(touched)return stopAuto();sel=(sel+1)%Math.max(1,items().length);render()},6000)}
+function stopAuto(){if(auto){clearInterval(auto);auto=null}}
+document.getElementById('w').addEventListener('mouseenter',stopAuto);
+document.getElementById('w').addEventListener('mouseleave',()=>{if(!touched)startAuto()});
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{const c=items()[sel];if(c&&CACHE[c.id])draw(CACHE[c.id],c)},150)});
+init();
+</script>
+</body>
+</html>
