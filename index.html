@@ -209,6 +209,9 @@ async function openCard(id){
 }
 function closeM(){document.getElementById('modal').classList.remove('on')}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
+function openHash(){const m=location.hash.match(/^#kort=(.+)$/);if(m)openCard(decodeURIComponent(m[1]))}
+addEventListener('hashchange',openHash);openHash();
+document.getElementById('modal').addEventListener('click',()=>{if(location.hash.startsWith('#kort='))history.replaceState(null,'',location.pathname+location.search)});
 load();
 </script>
 </body>
