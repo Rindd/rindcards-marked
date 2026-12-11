@@ -9,6 +9,7 @@ on:
     paths-ignore: ['data/**']
 
 permissions:
+  actions: read
   contents: write
   pages: write
   id-token: write
@@ -24,11 +25,11 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
-          node-version: 20
+          node-version: 22
 
       - name: Hent priser fra TCGdex
         if: github.event_name != 'push'
@@ -44,7 +45,7 @@ jobs:
           git push
 
       - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v4
         with:
           path: '.'
       - id: deployment
