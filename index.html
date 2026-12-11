@@ -137,7 +137,7 @@ svg.chart{width:100%;height:190px;display:block;background:#101014;border:1px so
 
 <script>
 const API='https://api.tcgdex.net/v2/en';
-let LATEST={cards:[],eurDkk:7.46},MOVERS=null,HIST={};
+let LATEST={cards:[],eurDkk:7.46},MOVERS=null,HIST={},INDEX=[];
 const eur=v=>v==null?'–':v.toLocaleString('da-DK',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
 const dkk=v=>v==null?'':'≈ '+Math.round(v*(LATEST.eurDkk||7.46)).toLocaleString('da-DK')+' kr';
 const img=(u,q='low')=>u?`${u}/${q}.webp`:'';
@@ -146,7 +146,8 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 async function load(){
   try{LATEST=await fetch('data/latest.json',{cache:'no-cache'}).then(r=>r.json())}catch(e){}
   try{MOVERS=await fetch('data/movers.json',{cache:'no-cache'}).then(r=>r.json())}catch(e){}
-  if(LATEST.updated)document.getElementById('upd').textContent=`Senest opdateret ${new Date(LATEST.updated).toLocaleDateString('da-DK',{day:'numeric',month:'long',year:'numeric'})} · ${LATEST.cards.length.toLocaleString('da-DK')} kort fulgt`;
+  try{const ix=await fetch('data/index.json',{cache:'no-cache'}).then(r=>r.json());INDEX=ix.cards.map(a=>({id:a[0],name:a[1],no:a[2],setName:a[3],trend:a[4],img:a[5]}))}catch(e){}
+  if(LATEST.updated)document.getElementById('upd').textContent=`Senest opdateret ${new Date(LATEST.updated).toLocaleDateString('da-DK',{day:'numeric',month:'long',year:'numeric'})} · ${(LATEST.total||LATEST.cards.length).toLocaleString('da-DK')} kort fulgt`;
   renderMovers('month30');renderTop();
 }
 function row(c){const cls=c.pct>=0?'up':'down';return `<div class="row" onclick="openCard('${esc(c.id)}')"><img loading="lazy" src="${img(c.img)}" alt=""><div class="n"><b>${esc(c.name)}</b><span>${esc(c.setName)} #${esc(c.no)}</span></div><div class="p">${eur(c.trend)}<br><span class="pct ${cls}">${c.pct>=0?'▲':'▼'} ${Math.abs(c.pct).toLocaleString('da-DK',{maximumFractionDigits:1})} %</span></div></div>`}
@@ -169,7 +170,7 @@ async function doSearch(){
   const sec=document.getElementById('results');sec.style.display='';sec.scrollIntoView({behavior:'smooth'});
   document.getElementById('rtitle').textContent=`Søgeresultater for "${q}"`;
   const g=document.getElementById('rgrid');g.innerHTML='<div class="empty">Søger …</div>';
-  const ql=q.toLowerCase();const local=(LATEST.cards||[]).filter(c=>(c.name+' '+c.setName).toLowerCase().includes(ql));
+  const ql=q.toLowerCase();const local=(INDEX.length?INDEX:(LATEST.cards||[])).filter(c=>(c.name+' '+c.setName).toLowerCase().includes(ql)).sort((a,b)=>(b.trend||0)-(a.trend||0)).slice(0,120);
   let remote=[];
   try{remote=await fetch(`${API}/cards?name=${encodeURIComponent(q)}&pagination:itemsPerPage=60`).then(r=>r.json())}catch(e){}
   const ids=new Set(local.map(c=>c.id));
