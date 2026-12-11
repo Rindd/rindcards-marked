@@ -1,4 +1,4 @@
-// RIND CARDS Markedet – daglig opdatering af Pokémon-priser (Cardmarket via TCGdex)
+// RIND CARDS Markedet – alle sæt – daglig opdatering af Pokémon-priser (Cardmarket via TCGdex)
 // Kører i GitHub Actions. Gemmer:
 //   data/latest.json        – aktuelle priser for alle fulgte kort
 //   data/history/<set>.json – daglig pris-historik pr. kort (trend i EUR)
@@ -17,6 +17,7 @@ const CLASSIC_SETS = [        // + udvalgte klassiske/populære sæt
   'sv03.5', 'sv04.5', 'sv02', 'sv03', 'sv04'
 ];
 const SKIP_RARITY = /^(Common|Uncommon|None)$/i;
+const SKIP_SERIES = ['tcgp']; // TCG Pocket er digitale kort uden priser
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function get(url, tries = 4) {
@@ -53,12 +54,12 @@ async function main() {
   // 1) Find sæt der skal følges
   const series = await get(`${API}/series`) || [];
   const setIds = new Set(CLASSIC_SETS);
-  for (const s of series.slice(-3)) {
+  for (const s of series) {
+    if (SKIP_SERIES.includes(s.id)) continue;
     const sd = await get(`${API}/series/${s.id}`);
     for (const set of sd?.sets || []) setIds.add(set.id);
   }
-  const sets = (await pool([...setIds], 4, (id) => get(`${API}/sets/${id}`))).filter(Boolean)
-    .filter((s) => CLASSIC_SETS.includes(s.id) || (s.releaseDate && s.releaseDate >= SINCE));
+  const sets = (await pool([...setIds], 4, (id) => get(`${API}/sets/${id}`))).filter(Boolean);
   console.log('Sæt:', sets.map((s) => s.id).join(', '));
 
   // 2) Hent alle kort i sættene med priser
@@ -120,7 +121,8 @@ async function main() {
 
   // 5) Gem
   list.sort((a, b) => b.trend - a.trend);
-  await fs.writeFile(path.join(DATA, 'latest.json'), JSON.stringify({ updated: TODAY, source: 'Cardmarket via TCGdex', eurDkk: 7.46, cards: list }));
+  await fs.writeFile(path.join(DATA, 'latest.json'), JSON.stringify({ updated: TODAY, source: 'Cardmarket via TCGdex', eurDkk: 7.46, total: list.length, cards: list.slice(0, 300) }));
+  await fs.writeFile(path.join(DATA, 'index.json'), JSON.stringify({ updated: TODAY, cards: list.map((c) => [c.id, c.name, c.no, c.setName, c.trend, c.img]) }));
   await fs.writeFile(path.join(DATA, 'movers.json'), JSON.stringify(movers));
 
   // Månedsarkiv af movers (gemmes 1. gang hver måned)
