@@ -10,7 +10,7 @@ const API = 'https://api.tcgdex.net/v2/en';
 const DATA = path.resolve('data');
 const TODAY = new Date().toISOString().slice(0, 10);
 const MIN_PRICE = 1;          // gem kun kort med trend >= 1 EUR
-const MOVER_MIN_PRICE = 3;    // movers kun for kort >= 3 EUR (undgår "bulk-støj")
+const MOVER_MIN_PRICE = 5;    // movers kun for kort >= 5 EUR (undgår "bulk-støj")
 const SINCE = '2024-01-01';   // alle sæt udgivet efter denne dato følges
 const CLASSIC_SETS = [        // + udvalgte klassiske/populære sæt
   'base1', 'base2', 'base3', 'neo1', 'swsh7', 'swsh12.5', 'swsh4.5', 'cel25',
@@ -102,11 +102,14 @@ async function main() {
   const moves = (days, fallbackKey) => list
     .filter((c) => c.trend >= MOVER_MIN_PRICE)
     .map((c) => {
+      if (!c.avg7 || !c.avg30) return null;
+      if (Math.abs(c.trend - c.avg7) / c.avg7 > 0.5) return null; // ustabil pris = tyndt marked, springes over
       const histRef = refAt(c.id, days);
+      const now = histRef != null ? c.trend : (fallbackKey === 'avg30' ? c.avg7 : c.trend);
       const ref = histRef ?? c[fallbackKey];
       if (!ref) return null;
       return { id: c.id, name: c.name, setName: c.setName, no: c.no, img: c.img, trend: c.trend, ref: round(ref),
-        pct: round(((c.trend - ref) / ref) * 100), basis: histRef != null ? 'historik' : fallbackKey };
+        pct: round(((now - ref) / ref) * 100), basis: histRef != null ? 'historik' : fallbackKey };
     })
     .filter(Boolean);
   const top = (arr, dir) => arr.slice().sort((a, b) => dir * (b.pct - a.pct)).slice(0, 12);
