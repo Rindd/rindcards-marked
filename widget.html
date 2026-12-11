@@ -72,8 +72,8 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const pctTxt=p=>(p>=0?'▲ ':'▼ ')+Math.abs(p).toLocaleString('da-DK',{maximumFractionDigits:0})+' %';
 const dfmt=d=>new Date(d+'T12:00:00').toLocaleDateString('da-DK',{day:'numeric',month:'short'});
 const addDays=(d,n)=>{const x=new Date(d+'T12:00:00');x.setDate(x.getDate()+n);return x.toISOString().slice(0,10)};
-function postH(){try{parent.postMessage({rcWidgetHeight:document.documentElement.scrollHeight},'*')}catch(e){}}
-new ResizeObserver(postH).observe(document.body);
+function postH(){try{parent.postMessage({rcWidgetHeight:Math.ceil(document.getElementById('w').getBoundingClientRect().height)},'*')}catch(e){}}
+new ResizeObserver(postH).observe(document.getElementById('w'));
 
 async function init(){
   try{M=await fetch(SITE+'/data/movers.json',{cache:'no-cache'}).then(r=>r.json())}catch(e){}
