@@ -12,6 +12,7 @@ const TODAY = new Date().toISOString().slice(0, 10);
 const MIN_PRICE = 1;          // gem kun kort med trend >= 1 EUR
 const MOVER_MIN_PRICE = 5;    // movers kun for kort >= 5 EUR (undgår "bulk-støj")
 const SINCE = '2024-01-01';   // alle sæt udgivet efter denne dato følges
+const HISTORY_FROM = '2026-12-15'; // historik før sikkerhedstjekket blev indført kasseres
 const CLASSIC_SETS = [        // + udvalgte klassiske/populære sæt
   'base1', 'base2', 'base3', 'neo1', 'swsh7', 'swsh12.5', 'swsh4.5', 'cel25',
   'sv03.5', 'sv04.5', 'sv02', 'sv03', 'sv04'
@@ -41,11 +42,53 @@ async function pool(items, n, fn) {
 const readJson = async (f, d) => { try { return JSON.parse(await fs.readFile(f, 'utf8')); } catch { return d; } };
 const round = (v) => (v == null || Number.isNaN(v) ? null : Math.round(v * 100) / 100);
 
-function pickPrice(cm) {
+// Valuta til krydstjek mod TCGplayer (USD -> EUR, ca. 6,37 / 7,46)
+const USD_EUR = 0.854;
+const OUTLIER = 3;            // Cardmarket-pris mere end 3x fra TCGplayer = forurenet data
+
+// TCGplayer-referencepris (EUR) for kortets grundversion (normal, ellers holo)
+function tpRef(c) {
+  const tp = c.pricing?.tcgplayer; if (!tp) return null;
+  const v = c.variants || {};
+  const order = v.normal
+    ? ['normal', 'unlimited', '1st-edition-normal', 'holofoil']
+    : ['holofoil', 'unlimited-holofoil', '1st-edition-holofoil', 'normal'];
+  for (const k of order) {
+    const p = tp[k]; const m = p?.marketPrice || p?.midPrice;
+    if (m > 0) return m * USD_EUR;
+  }
+  return null;
+}
+
+// Vælg pris. Cardmarket-felterne uden suffiks hører til grundversionen, "-holo" til (reverse) holo.
+// Felter blandes ikke længere på tværs af versioner.
+function pickPrice(cm, tpEur) {
   if (!cm) return null;
-  const f = (k) => (cm[k] ?? cm[`${k}-holo`] ?? null);
-  const trend = f('trend'); if (trend == null) return null;
-  return { trend: round(trend), avg1: round(f('avg1')), avg7: round(f('avg7')), avg30: round(f('avg30')), low: round(f('low')) };
+  const sfx = cm.trend != null ? '' : '-holo';
+  const g = (k) => cm[k + sfx] ?? null;
+  const trend = g('trend'); if (trend == null || trend <= 0) return null;
+  const out = { trend: round(trend), avg1: round(g('avg1')), avg7: round(g('avg7')), avg30: round(g('avg30')),
+    low: round(g('low')), tp: round(tpEur), src: 'cardmarket', idProduct: cm.idProduct ?? null };
+  if (tpEur) {
+    const r = trend / tpEur;
+    if (r > OUTLIER || r < 1 / OUTLIER) {
+      // Kilderne er uenige (enkeltsalg, graderede kort, forkert produkt). Den laveste pris bruges,
+      // og kortet markeres som usikkert, så det ikke kommer med i movers eller "dyreste kort".
+      out.usikker = true; out.cm = round(trend);
+      if (tpEur < trend) Object.assign(out, { trend: round(tpEur), avg1: null, avg7: null, avg30: null, src: 'tcgplayer' });
+    }
+  } else if (out.low == null) {
+    return null; // ingen aktive udbud og intet krydstjek -> ikke troværdig
+  }
+  return out;
+}
+
+// Er prisbevægelsen troværdig nok til "månedens movers"?
+function stableForMovers(c) {
+  if (c.usikker || c.src !== 'cardmarket' || !c.avg7 || !c.avg30 || !c.tp || c.low == null) return false;
+  if (Math.abs(c.trend - c.avg7) / c.avg7 > 0.3) return false;           // tyndt marked
+  if (c.avg1 && c.avg1 > 3 * c.avg7) return false;                       // ét enkelt dyrt salg
+  const r = c.trend / c.tp; return r <= 1.67 && r >= 0.6;                // skal ligne TCGplayer
 }
 
 async function main() {
@@ -68,12 +111,18 @@ async function main() {
   const cards = await pool(briefs, 8, async (b) => {
     const c = await get(`${API}/cards/${encodeURIComponent(b.id)}`);
     if (!c || SKIP_RARITY.test(c.rarity || '')) return null;
-    const p = pickPrice(c.pricing?.cardmarket);
+    const p = pickPrice(c.pricing?.cardmarket, tpRef(c));
     if (!p || p.trend < MIN_PRICE) return null;
     return { id: c.id, name: c.name, no: c.localId, set: b.setId, setName: b.setName, release: b.release,
       rarity: c.rarity || '', img: c.image || null, ...p };
   });
-  const list = cards.filter(Boolean);
+  let list = cards.filter(Boolean);
+  // Flere forskellige kort med samme Cardmarket-produkt = forkert kobling hos TCGdex -> drop dem
+  const prodCount = {};
+  for (const c of list) if (c.idProduct) prodCount[c.idProduct] = (prodCount[c.idProduct] || 0) + 1;
+  const dropped = list.filter((c) => prodCount[c.idProduct] > 1).length;
+  list = list.filter((c) => !(prodCount[c.idProduct] > 1));
+  console.log('Droppet pga. delt Cardmarket-produkt:', dropped, '· usikre (kilder uenige):', list.filter((c) => c.usikker).length);
   console.log('Kort med pris:', list.length);
 
   // 3) Opdater historik pr. sæt (maks 400 dage)
@@ -84,7 +133,9 @@ async function main() {
     const f = path.join(DATA, 'history', `${setId}.json`);
     const h = await readJson(f, {});
     for (const c of arr) {
-      const rows = (h[c.id] ||= []).filter((r) => r[0] !== TODAY);
+      // Rens historik: data før HISTORY_FROM var uden sikkerhedstjek, og punkter >3x fra dagens pris er støj
+      const rows = (h[c.id] ||= []).filter((r) => r[0] !== TODAY && r[0] >= HISTORY_FROM
+        && r[1] <= c.trend * OUTLIER && r[1] >= c.trend / OUTLIER);
       rows.push([TODAY, c.trend]);
       h[c.id] = rows.slice(-400);
     }
@@ -100,10 +151,8 @@ async function main() {
     return older.length ? older[older.length - 1][1] : null;
   };
   const moves = (days, fallbackKey) => list
-    .filter((c) => c.trend >= MOVER_MIN_PRICE)
+    .filter((c) => c.trend >= MOVER_MIN_PRICE && stableForMovers(c))
     .map((c) => {
-      if (!c.avg7 || !c.avg30) return null;
-      if (Math.abs(c.trend - c.avg7) / c.avg7 > 0.5) return null; // ustabil pris = tyndt marked, springes over
       const histRef = refAt(c.id, days);
       const now = histRef != null ? c.trend : (fallbackKey === 'avg30' ? c.avg7 : c.trend);
       const ref = histRef ?? c[fallbackKey];
@@ -124,8 +173,9 @@ async function main() {
 
   // 5) Gem
   list.sort((a, b) => b.trend - a.trend);
-  await fs.writeFile(path.join(DATA, 'latest.json'), JSON.stringify({ updated: TODAY, source: 'Cardmarket via TCGdex', eurDkk: 7.46, total: list.length, cards: list.slice(0, 300) }));
-  await fs.writeFile(path.join(DATA, 'index.json'), JSON.stringify({ updated: TODAY, cards: list.map((c) => [c.id, c.name, c.no, c.setName, c.trend, c.img]) }));
+  const sikre = list.filter((c) => !c.usikker); // "dyreste kort" vises kun med priser, kilderne er enige om
+  await fs.writeFile(path.join(DATA, 'latest.json'), JSON.stringify({ updated: TODAY, source: 'Cardmarket via TCGdex (krydstjekket mod TCGplayer)', eurDkk: 7.46, total: list.length, cards: sikre.slice(0, 300).map(({ idProduct, ...c }) => c) }));
+  await fs.writeFile(path.join(DATA, 'index.json'), JSON.stringify({ updated: TODAY, cards: list.map((c) => [c.id, c.name, c.no, c.setName, c.trend, c.img, c.usikker ? 1 : 0]) }));
   await fs.writeFile(path.join(DATA, 'movers.json'), JSON.stringify(movers));
 
   // Månedsarkiv af movers (gemmes 1. gang hver måned)

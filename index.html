@@ -77,7 +77,7 @@ svg.chart{width:100%;height:190px;display:block;background:#101014;border:1px so
 </style>
 </head>
 <body>
-<div class="top">📈 Priser opdateres dagligt · Data fra Cardmarket via TCGdex · <a href="https://rindcards.dk">Shop kort hos RIND CARDS →</a></div>
+<div class="top">📈 Priser opdateres dagligt · Data fra Cardmarket via TCGdex, krydstjekket mod TCGplayer · <a href="https://rindcards.dk">Shop kort hos RIND CARDS →</a></div>
 <header>
   <a class="logo" href="https://rindcards.dk"><img src="https://cdn.sumup.store/shops/57249810/settings/th640/4c0a71de-87d0-4782-9800-a4324eeecbcb.png" alt="RIND CARDS"><b>Markedet</b></a>
   <nav><a href="#movers">Movers</a><a href="#top">Dyreste kort</a><a href="#soeg">Søg</a><a href="https://rindcards.dk">Shop</a></nav>
@@ -190,21 +190,28 @@ function chart(points){
   const area=d+` L${x(points.length-1)} ${H-P} L${x(0)} ${H-P} Z`;
   return `<svg class="chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><defs><linearGradient id="gr" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".35"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs><path d="${area}" fill="url(#gr)"/><path d="${d}" fill="none" stroke="${col}" stroke-width="2.5" vector-effect="non-scaling-stroke"/><text x="${P}" y="16" fill="#9a9aa6" font-size="12">${eur(mx)}</text><text x="${P}" y="${H-8}" fill="#9a9aa6" font-size="12">${esc(points[0][0])}</text><text x="${W-P}" y="${H-8}" fill="#9a9aa6" font-size="12" text-anchor="end">${esc(points[points.length-1][0])}</text></svg>`;
 }
+const USD_EUR=0.854;
+function tpRef(c){const tp=c.pricing?.tcgplayer;if(!tp)return null;const v=c.variants||{};
+  const order=v.normal?['normal','unlimited','1st-edition-normal','holofoil']:['holofoil','unlimited-holofoil','1st-edition-holofoil','normal'];
+  for(const k of order){const p=tp[k];const m=p?.marketPrice||p?.midPrice;if(m>0)return m*USD_EUR}return null}
 async function openCard(id){
   const m=document.getElementById('modal'),b=document.getElementById('mbox');m.classList.add('on');b.innerHTML='<div class="empty">Henter …</div>';
   let c=null;try{c=await fetch(`${API}/cards/${encodeURIComponent(id)}`).then(r=>r.json())}catch(e){}
   if(!c){b.innerHTML='<button class="x" onclick="closeM()">×</button><div class="empty">Kunne ikke hente kortet.</div>';return}
-  const cm=c.pricing?.cardmarket||{};const f=k=>cm[k]??cm[k+'-holo']??null;
+  const cm=c.pricing?.cardmarket||{};const sfx=cm.trend!=null?'':'-holo';const f0=k=>cm[k+sfx]??null;
+  const tp=tpRef(c),cmT=f0('trend');const skew=!!(tp&&cmT&&(cmT/tp>3||cmT/tp<1/3));
+  const useTp=skew&&tp<cmT;const f=k=>useTp&&k!=='low'?null:f0(k);
   const h=(await getHist(c.set?.id))[c.id]||[];
-  let pts=h.slice();let basis='Daglig trend-pris (egen historik)';
-  if(pts.length<5){pts=[['30 dage',f('avg30')],['7 dage',f('avg7')],['1 dag',f('avg1')],['I dag',f('trend')]].filter(p=>p[1]!=null);basis='Gennemsnit over 30 / 7 / 1 dag og trend i dag – historikken vokser dag for dag'}
-  const t=f('trend'),a30=f('avg30');const pct=(t&&a30)?((t-a30)/a30*100):null;
+  let pts=h.slice();let basis='Daglig pris (egen historik)';
+  if(pts.length<5&&!useTp){pts=[['30 dage',f('avg30')],['7 dage',f('avg7')],['1 dag',f('avg1')],['I dag',f('trend')]].filter(p=>p[1]!=null);basis='Gennemsnit over 30 / 7 / 1 dag og trend i dag – historikken vokser dag for dag'}
+  if(skew)basis=`⚠️ Usikker pris: Cardmarket (${eur(cmT)}) og TCGplayer (${eur(tp)}) er meget uenige, typisk pga. enkeltsalg eller graderede kort. Vi viser den laveste`;
+  const t=useTp?tp:f('trend'),a30=f('avg30');const pct=(t&&a30)?((t-a30)/a30*100):null;
   b.innerHTML=`<button class="x" onclick="closeM()">×</button><img src="${img(c.image,'high')}" alt="${esc(c.name)}">
   <div><h2 style="font-size:32px">${esc(c.name)}</h2><div class="muted">${esc(c.set?.name)} · #${esc(c.localId)} · ${esc(c.rarity||'')}</div>
-  <div class="stats"><div class="stat"><small>Trend-pris</small><b>${eur(t)}</b> <span class="muted">${dkk(t)}</span></div>
+  <div class="stats"><div class="stat"><small>${skew?'Pris (usikker)':'Trend-pris'}</small><b>${eur(t)}</b> <span class="muted">${dkk(t)}</span></div>
   <div class="stat"><small>Ændring vs. 30-dages gns.</small><b class="pct ${pct>=0?'up':'down'}">${pct==null?'–':(pct>=0?'▲ ':'▼ ')+Math.abs(pct).toFixed(1)+' %'}</b></div>
   <div class="stat"><small>Gns. 7 dage</small><b>${eur(f('avg7'))}</b></div><div class="stat"><small>Laveste udbud</small><b>${eur(f('low'))}</b></div></div>
-  ${chart(pts)}<div class="note">${basis}. Kilde: Cardmarket via TCGdex${cm.updated?', opdateret '+new Date(cm.updated).toLocaleDateString('da-DK'):''}.</div>
+  ${chart(pts)}<div class="note">${basis}. Kilde: ${useTp?'TCGplayer':'Cardmarket'} via TCGdex${cm.updated?', opdateret '+new Date(cm.updated).toLocaleDateString('da-DK'):''}.</div>
   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><a class="btn" style="padding:11px 14px" href="https://rindcards.dk">Se kort i shoppen →</a><a class="btn" style="padding:11px 14px;background:#26262d;color:#fff" href="https://www.cardmarket.com/en/Pokemon/Products/Search?searchString=${encodeURIComponent(c.name)}" target="_blank" rel="noopener">Søg på Cardmarket</a></div></div>`;
 }
 function closeM(){document.getElementById('modal').classList.remove('on')}
