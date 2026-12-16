@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Om os – RIND CARDS | Fra samler til samler</title>
+<meta name="description" content="Mød Oli bag RIND CARDS. Samler siden barndommen – Pokémon, basketball og fodbold. Ægte kort, ærlige beskrivelser og fair priser fra Danmark.">
+<link rel="canonical" href="https://marked.rindcards.dk/om-os/">
+<meta property="og:title" content="Om RIND CARDS – fra samler til samler">
+<meta property="og:image" content="https://marked.rindcards.dk/om-os/p1.webp">
+<link rel="icon" href="logo.webp">
+<link rel="preload" as="image" href="p1.webp">
+<style>
+@font-face{font-family:Inter;font-style:normal;font-weight:400 900;font-display:swap;src:url(inter.woff2) format('woff2')}
+:root{--bg:#0b0b0d;--bg2:#141418;--or:#ff6b1a;--or2:#ffb36b;--tx:#f3f3f5;--mu:#a4a4ad}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+/* grain */
+body:before{content:"";position:fixed;inset:-50%;z-index:60;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-4%)}60%{transform:translate(-4%,-1%)}80%{transform:translate(3%,3%)}}
+/* cursor glow */
+#glow{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,rgba(255,107,26,.16),transparent 65%);transition:opacity .4s;opacity:0}
+/* progress */
+#prog{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--or),var(--or2));z-index:70}
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:14px clamp(16px,4vw,48px);background:rgba(11,11,13,.6);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.06)}
+nav .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900;letter-spacing:.04em}
+nav .brand img{width:38px;height:auto}
+nav .links{display:flex;gap:clamp(12px,2.4vw,30px);font-size:14px;font-weight:600}
+nav .links a{text-decoration:none;color:var(--mu);transition:color .2s}
+nav .links a:hover,nav .links a.on{color:var(--tx)}
+nav .links a.on{box-shadow:inset 0 -2px var(--or)}
+@media(max-width:640px){nav .links a.hide{display:none}}
+section{position:relative;z-index:2}
+/* hero */
+.hero{min-height:100vh;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:clamp(24px,5vw,80px);padding:120px clamp(20px,6vw,90px) 80px;overflow:hidden}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--or);margin-bottom:22px}
+.kicker i{width:28px;height:2px;background:var(--or);display:block}
+h1{font-size:clamp(46px,8.4vw,128px);line-height:.92;font-weight:900;letter-spacing:-.035em}
+h1 .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.06em}
+h1 .w span{display:inline-block;transform:translateY(110%) rotate(6deg);animation:up 1s cubic-bezier(.2,.9,.2,1) forwards}
+@keyframes up{to{transform:none}}
+.shine{background:linear-gradient(100deg,var(--or) 0%,var(--or) 35%,#fff3e6 50%,var(--or) 65%,var(--or) 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:up 1s cubic-bezier(.2,.9,.2,1) forwards,sh 4.5s linear 1.4s infinite}
+@keyframes sh{from{background-position:120% 0}to{background-position:-130% 0}}
+.lead{margin-top:28px;max-width:540px;font-size:clamp(17px,1.5vw,20px);line-height:1.6;color:var(--mu);opacity:0;animation:fade 1s .9s forwards}
+@keyframes fade{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.scroll{margin-top:44px;display:inline-flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mu);opacity:0;animation:fade 1s 1.3s forwards;text-decoration:none}
+.scroll b{width:24px;height:38px;border:2px solid rgba(255,255,255,.3);border-radius:14px;position:relative}
+.scroll b:after{content:"";position:absolute;left:50%;top:7px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--or);animation:wheel 1.6s infinite}
+@keyframes wheel{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
+/* floating card shapes */
+.shapes{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.shapes span{position:absolute;width:var(--s);aspect-ratio:5/7;border-radius:10px;border:1.5px solid rgba(255,107,26,.22);background:linear-gradient(140deg,rgba(255,107,26,.07),transparent 60%);animation:drift var(--d) ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate3d(0,0,0) rotate(var(--r))}to{transform:translate3d(var(--x),-40px,0) rotate(calc(var(--r) + 14deg))}}
+/* holo photo cards */
+.holo{position:relative;border-radius:22px;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.9,.2,1);will-change:transform;--rx:0deg;--ry:0deg;--mx:50%;--my:50%}
+.holo .in{position:relative;border-radius:22px;overflow:hidden;transform:perspective(1100px) rotateX(var(--rx)) rotateY(var(--ry));transition:transform .25s ease-out;box-shadow:0 30px 80px -20px rgba(0,0,0,.85),0 0 0 2px rgba(255,107,26,.9),0 0 60px -10px rgba(255,107,26,.45)}
+.holo img{display:block;width:100%;height:100%;object-fit:cover}
+.holo .in:after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:color-dodge;opacity:.0;transition:opacity .35s;background:radial-gradient(circle at var(--mx) var(--my),rgba(255,255,255,.55),transparent 38%),linear-gradient(115deg,transparent 20%,rgba(255,0,140,.35) 36%,rgba(255,190,0,.35) 44%,rgba(0,255,190,.35) 52%,rgba(0,140,255,.35) 60%,transparent 76%);background-size:100% 100%,260% 260%;background-position:center,var(--mx) var(--my)}
+.holo:hover .in:after,.holo.auto .in:after{opacity:.75}
+.holo.bump{animation:bump .55s cubic-bezier(.3,1.6,.4,1)}
+@keyframes bump{0%{transform:translateY(0) scale(1)}25%{transform:translateY(14px) scale(1.02,.97)}100%{transform:none}}
+.tag{position:absolute;z-index:3;background:var(--or);color:#0b0b0d;font-weight:900;font-size:13px;letter-spacing:.08em;padding:7px 12px;border-radius:999px;box-shadow:0 10px 30px -8px rgba(255,107,26,.7);transform:translateZ(60px)}
+.p1wrap{justify-self:center;width:min(380px,80%);aspect-ratio:438/884;rotate:4deg}
+.p1wrap .tag{left:-18px;bottom:46px;rotate:-8deg}
+/* marquee */
+.marq{overflow:hidden;border-block:1px solid rgba(255,255,255,.07);background:#0e0e11;padding:22px 0;rotate:-2deg;margin:30px -20px;position:relative;z-index:3}
+.marq div{display:flex;gap:46px;width:max-content;animation:mq 26s linear infinite;font-size:clamp(28px,4vw,52px);font-weight:900;letter-spacing:-.02em;text-transform:uppercase}
+.marq span{color:transparent;-webkit-text-stroke:1.4px rgba(255,255,255,.55)}
+.marq span.o{color:var(--or);-webkit-text-stroke:0}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* story blocks */
+.story{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(18px,3vw,40px);align-items:center;padding:clamp(70px,10vw,140px) clamp(20px,6vw,90px)}
+.txt h2{font-size:clamp(32px,4.4vw,62px);font-weight:900;line-height:1;letter-spacing:-.03em;margin-bottom:22px}
+.txt h2 em{font-style:normal;color:var(--or)}
+.txt p{font-size:clamp(16px,1.3vw,19px);line-height:1.7;color:var(--mu);margin-bottom:16px;max-width:560px}
+.txt p strong{color:var(--tx)}
+.s1 .p2wrap{grid-column:1/6;aspect-ratio:618/724;rotate:-5deg}
+.s1 .p2wrap .tag{right:-14px;top:26px;rotate:7deg}
+.s1 .txt{grid-column:7/13}
+.s2 .txt{grid-column:1/6}
+.s2 .p3wrap{grid-column:6/13;aspect-ratio:1400/660;rotate:2.5deg;margin-top:60px}
+.s2 .p3wrap .tag{left:24px;top:-16px;rotate:-4deg}
+.num{display:inline-block;font-weight:900;color:var(--or);font-size:14px;letter-spacing:.2em;margin-bottom:14px}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:0 clamp(20px,6vw,90px) clamp(60px,8vw,110px)}
+.stat{background:linear-gradient(160deg,#17171c,#0f0f12);border:1px solid rgba(255,255,255,.07);border-radius:22px;padding:30px 26px;position:relative;overflow:hidden}
+.stat:before{content:"";position:absolute;inset:-1px;border-radius:22px;padding:1px;background:conic-gradient(from var(--a,0deg),transparent 0 70%,var(--or) 85%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 5s linear infinite}
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes spin{to{--a:360deg}}
+.stat b{display:block;font-size:clamp(40px,5vw,64px);font-weight:900;letter-spacing:-.03em}
+.stat b small{font-size:.5em;color:var(--or)}
+.stat>span{display:block;margin-top:6px;color:var(--mu);font-size:15px;line-height:1.5}
+/* promise */
+.promise{margin:0 clamp(20px,6vw,90px);padding:clamp(40px,6vw,80px);border-radius:30px;background:radial-gradient(120% 140% at 0% 0%,rgba(255,107,26,.25),transparent 55%),#121216;border:1px solid rgba(255,107,26,.25);display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.promise h2{font-size:clamp(30px,4vw,54px);font-weight:900;letter-spacing:-.03em;line-height:1.02;margin-bottom:18px}
+.promise p{color:var(--mu);line-height:1.7;font-size:clamp(16px,1.3vw,19px)}
+.btns{display:flex;flex-direction:column;gap:14px}
+.btn{position:relative;overflow:hidden;display:inline-flex;justify-content:center;align-items:center;gap:10px;padding:18px 28px;border-radius:14px;font-weight:800;font-size:16px;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.btn.pri{background:var(--or);color:#0b0b0d;box-shadow:0 14px 40px -12px rgba(255,107,26,.8)}
+.btn.sec{border:1.5px solid rgba(255,255,255,.25);color:var(--tx)}
+.btn:hover{transform:translateY(-3px)}
+.btn.pri:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:sweep 3s ease-in-out infinite}
+@keyframes sweep{0%,60%{left:-60%}100%{left:130%}}
+footer{padding:70px clamp(20px,6vw,90px) 40px;color:var(--mu);font-size:14px;display:flex;flex-wrap:wrap;gap:14px 26px;justify-content:space-between;align-items:center}
+footer .fl{display:flex;flex-wrap:wrap;gap:12px 22px}
+footer a{text-decoration:none}footer a:hover{color:var(--tx)}
+/* reveal */
+.rv{opacity:0;transform:translateY(60px) rotate(var(--rr,0deg));transition:opacity 1s cubic-bezier(.2,.9,.2,1),transform 1.1s cubic-bezier(.2,.9,.2,1)}
+.rv.l{--rr:-6deg;transform:translateX(-80px) rotate(-6deg)}
+.rv.r{transform:translateX(80px) rotate(6deg)}
+.rv.on{opacity:1;transform:none}
+/* ball */
+#ballLayer{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:55;overflow:hidden}
+#ball{position:absolute;left:0;top:0;width:64px;height:64px;margin:-64px 0 0 -32px;will-change:transform;filter:drop-shadow(0 10px 14px rgba(0,0,0,.55))}
+#ball svg{width:100%;height:100%;display:block}
+#trail{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+@media(max-width:860px){
+.hero{grid-template-columns:1fr;padding-top:110px;text-align:left}
+.p1wrap{width:min(300px,72%);margin-top:10px}
+.story{grid-template-columns:1fr}
+.s1 .p2wrap,.s1 .txt,.s2 .txt,.s2 .p3wrap{grid-column:1/-1}
+.s1 .p2wrap{width:78%;justify-self:start}
+.s2 .p3wrap{order:2;margin-top:20px}
+.stats{grid-template-columns:1fr}
+.promise{grid-template-columns:1fr}
+#ball{width:48px;height:48px;margin:-48px 0 0 -24px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}h1 .w span{transform:none}.lead,.scroll{opacity:1}#ball{display:none}}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<div id="glow"></div>
+<nav>
+  <a class="brand" href="https://rindcards.dk/"><img src="logo.webp" alt="RIND CARDS logo" width="38" height="48">RIND CARDS</a>
+  <div class="links">
+    <a class="hide" href="https://rindcards.dk/">Start</a>
+    <a href="https://rindcards.dk/produkter">Produkter</a>
+    <a class="on" href="./">Om os</a>
+    <a href="https://rindcards.dk/kontakt">Kontakt</a>
+    <a class="hide" href="https://marked.rindcards.dk/">Markedet 📈</a>
+  </div>
+</nav>
+
+<div id="ballLayer"><svg id="trail"></svg><div id="ball" aria-hidden="true">
+<svg viewBox="0 0 100 100"><defs><radialGradient id="bg" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ffa45c"/><stop offset=".55" stop-color="#f26a1b"/><stop offset="1" stop-color="#b8430a"/></radialGradient></defs>
+<g id="spin"><circle cx="50" cy="50" r="47" fill="url(#bg)"/><g fill="none" stroke="#1d120b" stroke-width="3.4" stroke-linecap="round"><path d="M50 3v94M3 50h94"/><path d="M17 15c14 12 14 58 0 70"/><path d="M83 15c-14 12-14 58 0 70"/></g></g>
+<circle cx="50" cy="50" r="47" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="2"/></svg></div></div>
+
+<section class="hero">
+  <div class="shapes" aria-hidden="true">
+    <span style="--s:90px;--d:9s;--r:-14deg;--x:30px;left:6%;top:18%"></span>
+    <span style="--s:60px;--d:7s;--r:18deg;--x:-20px;left:44%;top:12%"></span>
+    <span style="--s:120px;--d:11s;--r:8deg;--x:24px;left:52%;top:70%"></span>
+    <span style="--s:70px;--d:8s;--r:-30deg;--x:-30px;left:18%;top:78%"></span>
+    <span style="--s:50px;--d:6s;--r:40deg;--x:20px;left:88%;top:8%"></span>
+  </div>
+  <div>
+    <div class="kicker"><i></i>Om RIND CARDS</div>
+    <h1><span class="w"><span>Fra</span></span> <span class="w"><span style="animation-delay:.08s">samler</span></span><br><span class="w"><span style="animation-delay:.16s">til</span></span> <span class="w"><span class="shine" style="animation-delay:.24s">samler.</span></span></h1>
+    <p class="lead">Hej, jeg hedder Oli 👋 og det er mig, der står bag RIND CARDS. Jeg har samlet på kort, siden jeg var helt lille – og jeg er stadig lige så bidt af det.</p>
+    <a class="scroll" href="#start"><b></b>Scroll – følg bolden</a>
+  </div>
+  <div class="holo p1wrap anchor"><div class="in"><img src="p1.webp" alt="Oli på card show med sin kortmappe" width="438" height="884" fetchpriority="high"></div><div class="tag">FOUNDER · 1/1</div></div>
+</section>
+
+<div class="marq" aria-hidden="true"><div>
+<span>Pokémon</span><span class="o">✦</span><span>Basketball</span><span class="o">✦</span><span>Fodbold</span><span class="o">✦</span><span>Graded</span><span class="o">✦</span><span>Raw</span><span class="o">✦</span><span>Fra Aalborg</span><span class="o">✦</span>
+<span>Pokémon</span><span class="o">✦</span><span>Basketball</span><span class="o">✦</span><span>Fodbold</span><span class="o">✦</span><span>Graded</span><span class="o">✦</span><span>Raw</span><span class="o">✦</span><span>Fra Aalborg</span><span class="o">✦</span>
+</div></div>
+
+<section class="story s1" id="start">
+  <div class="holo p2wrap anchor rv l"><div class="in"><img src="p2.webp" alt="Oli kigger kort igennem på et card show" width="618" height="724" loading="lazy"></div><div class="tag">CARD SHOW</div></div>
+  <div class="txt rv r">
+    <div class="num">01 — HVOR DET STARTEDE</div>
+    <h2>Pokémon i skolegården. <em>Basketball i hjertet.</em></h2>
+    <p>Det startede med Pokémon og fodboldkort fra kiosken. Jeg kan stadig huske følelsen af at åbne en pakke og håbe på <strong>dét ene kort</strong> – og den følelse er aldrig gået væk.</p>
+    <p>I dag er det især basketballkort, der får pulsen op, men Pokémon og fodbold fylder stadig. Mange weekender går med card shows, hvor jeg går rundt med mappen under armen og bladrer kasser igennem.</p>
+  </div>
+</section>
+
+<section class="story s2">
+  <div class="txt rv l">
+    <div class="num">02 — HVORFOR RIND CARDS</div>
+    <h2>Ægte kort. <em>Fair priser.</em> Ingen told.</h2>
+    <p>Er jeg ude at rejse, ender jeg altid i en kortbutik – også i London, hvor kortene i montren havde prisskilte med fem cifre i pund.</p>
+    <p>RIND CARDS startede, fordi jeg selv savnede et dansk sted at købe kort, hvor man kan stole på det, man får: <strong>ægte kort, ærlige beskrivelser og fair priser</strong> – uden amerikanske priser, told og ugers ventetid.</p>
+  </div>
+  <div class="holo p3wrap anchor rv r"><div class="in"><img src="p3.webp" alt="Montre med signerede fodboldkort i London" width="1400" height="660" loading="lazy"></div><div class="tag">LONDON</div></div>
+</section>
+
+<section class="stats">
+  <div class="stat rv"><b><span class="cnt" data-to="1">0</span><small> af hver</small></b><span>Næsten alle kort findes kun i ét eksemplar. Billedet viser præcis det kort, du får.</span></div>
+  <div class="stat rv"><b><span class="cnt" data-to="3">0</span><small> dage</small></b><span>Levering 1–3 hverdage med GLS fra Danmark. Sikkert pakket.</span></div>
+  <div class="stat rv"><b><span class="cnt" data-to="100">0</span><small>%</small></b><span>Personlig service. Du får svar fra mig – ikke fra en robot.</span></div>
+</section>
+
+<section class="promise rv">
+  <div>
+    <div class="num">03 — MIT LØFTE</div>
+    <h2>Hvert kort pakkes, som var det mit eget.</h2>
+    <p>Jeg har selv haft hvert eneste kort i hånden, scannet det og pakket det. Ingen overdrevne beskrivelser og ingen skjulte skader. Har du spørgsmål – eller ligger du inde med en samling, du vil sælge – så skriv til mig.</p>
+  </div>
+  <div class="btns">
+    <a class="btn pri anchor" href="https://rindcards.dk/produkter">Se kortene →</a>
+    <a class="btn sec" href="mailto:kontakt@rindcards.dk?subject=Jeg%20vil%20s%C3%A6lge%20min%20samling">Sælg din samling</a>
+  </div>
+</section>
+
+<footer>
+  <div>© 2026 RIND CARDS · Beddingen 9, 9000 Aalborg · <a href="mailto:kontakt@rindcards.dk">kontakt@rindcards.dk</a></div>
+  <div class="fl"><a href="https://rindcards.dk/side/vilkaar-og-betingelser">Vilkår</a><a href="https://rindcards.dk/side/fortrolighedspolitik">Fortrolighedspolitik</a><a href="https://www.instagram.com/rindcards.dk/">Instagram</a></div>
+</footer>
+
+<script>
+(()=>{
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine=matchMedia('(pointer:fine)').matches;
+// progress + glow
+const prog=document.getElementById('prog'),glow=document.getElementById('glow');
+if(fine){addEventListener('pointermove',e=>{glow.style.opacity=1;glow.style.transform=`translate(${e.clientX}px,${e.clientY}px)`},{passive:true})}
+// reveal + counters
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');e.target.querySelectorAll('.cnt').forEach(count);io.unobserve(e.target)}}),{threshold:.18});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+function count(el){const to=+el.dataset.to,t0=performance.now(),D=1400;(function f(t){const p=Math.min(1,(t-t0)/D),v=Math.round(to*(1-Math.pow(1-p,3)));el.textContent=v;if(p<1)requestAnimationFrame(f)})(t0)}
+// holo tilt
+document.querySelectorAll('.holo').forEach(h=>{
+  const inn=h.querySelector('.in');
+  h.addEventListener('pointermove',e=>{const r=h.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+    inn.style.setProperty('--ry',((x-.5)*18)+'deg');inn.style.setProperty('--rx',((.5-y)*16)+'deg');
+    inn.style.setProperty('--mx',x*100+'%');inn.style.setProperty('--my',y*100+'%')});
+  h.addEventListener('pointerleave',()=>{inn.style.setProperty('--rx','0deg');inn.style.setProperty('--ry','0deg')});
+});
+// auto holo shimmer on touch devices
+if(!fine&&!RM){let t=0;(function f(){t+=.012;document.querySelectorAll('.holo').forEach((h,i)=>{const inn=h.querySelector('.in');h.classList.add('auto');
+  inn.style.setProperty('--mx',(50+40*Math.sin(t+i))+'%');inn.style.setProperty('--my',(50+30*Math.cos(t*.8+i))+'%');
+  inn.style.setProperty('--ry',(6*Math.sin(t+i))+'deg');inn.style.setProperty('--rx',(4*Math.cos(t*.9+i))+'deg')});requestAnimationFrame(f)})()}
+// ===== basketball =====
+if(RM)return;
+const layer=document.getElementById('ballLayer'),ball=document.getElementById('ball'),spin=document.getElementById('spin'),trail=document.getElementById('trail');
+const anchors=[...document.querySelectorAll('.anchor')];
+let pts=[],keys=[],docH=0;
+function measure(){
+  docH=document.documentElement.scrollHeight;layer.style.height=docH+'px';trail.setAttribute('width',innerWidth);trail.setAttribute('height',docH);
+  const sy=scrollY;
+  pts=anchors.map(a=>{const r=a.getBoundingClientRect();
+    // land on the top edge, slightly off-centre for a natural look
+    return {x:r.left+r.width*(a.classList.contains('btn')?.5:.55),y:r.top+sy+ (a.classList.contains('btn')?0:8),el:a}});
+  const vh=innerHeight;
+  keys=pts.map((p,i)=>Math.max(0,Math.min(docH-vh,p.y-vh*(i==0?.35:.42))));
+  for(let i=1;i<keys.length;i++)if(keys[i]<=keys[i-1]+80)keys[i]=keys[i-1]+80;
+}
+measure();addEventListener('resize',measure);addEventListener('load',measure);
+setTimeout(measure,1200);
+let lastSeg=-1,lastU=0,angle=0,prevX=0,prevY=0,trailPts=[];
+const bumped=new Set();
+function frame(t){
+  const sy=scrollY,max=docH-innerHeight;prog.style.transform=`scaleX(${max>0?sy/max:0})`;
+  let x,y,sq=1;
+  // which segment?
+  let i=0;while(i<keys.length-1&&sy>keys[i+1])i++;
+  const atEnd=sy>=keys[keys.length-1];
+  if(sy<=keys[0]||atEnd||i>=pts.length-1){
+    const p=atEnd?pts[pts.length-1]:pts[0];
+    // idle bouncing on the card
+    const ph=(t/1000*1.25)%1, h=Math.abs(Math.sin(ph*Math.PI));
+    x=p.x;y=p.y-h*70;
+    if(h<.12)sq=.78+h*1.8;
+    if(ph<.04||ph>.96){const k=atEnd?pts.length-1:0;if(!bumped.has('i'+k+Math.floor(t/800))){bump(p.el);bumped.add('i'+k+Math.floor(t/800))}}
+  }else{
+    const a=pts[i],b=pts[i+1];let u=(sy-keys[i])/(keys[i+1]-keys[i]);u=Math.min(1,Math.max(0,u));
+    const e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2; // ease
+    x=a.x+(b.x-a.x)*e;
+    // arc in screen space so the ball always stays in view
+    const ya=a.y-keys[i], yb=b.y-keys[i+1];
+    const hArc=Math.min(innerHeight*.32,280);
+    let ys=ya+(yb-ya)*e-Math.sin(Math.PI*e)*hArc;
+    if(ys<120)ys=120-(120-ys)*.15;
+    y=sy+ys;
+    if(e>.985&&!bumped.has('s'+i)){bump(b.el);bumped.add('s'+i)}
+    if(e<.9)bumped.delete('s'+i);
+    if(e<.04||e>.96)sq=.85;
+  }
+  const dx=x-prevX;angle+=dx*1.1+0.6;prevX=x;prevY=y;
+  ball.style.transform=`translate(${x}px,${y}px) scale(${2-sq},${sq})`;
+  spin.setAttribute('transform',`rotate(${angle%360} 50 50)`);
+  // trail
+  trailPts.push([x,y-32]);if(trailPts.length>18)trailPts.shift();
+  trail.innerHTML=trailPts.map((p,k)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${2+k*.9}" fill="rgba(255,107,26,${(k/trailPts.length)*.35})"/>`).join('');
+  requestAnimationFrame(frame);
+}
+function bump(el){el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')}
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
